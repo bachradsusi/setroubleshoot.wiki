@@ -19,6 +19,8 @@ setroubleshoot database
   ioctl access on the unix_stream_socket unix_stream_socket."`
  * `report_count(i)`: count of reports of this alert
 
+***
+
 #### get_all_alerts_since(s) → a(ssi)
 
 Return array of alerts as in get_all_alerts() but only since *since* timedate
@@ -30,6 +32,8 @@ Return array of alerts as in get_all_alerts() but only since *since* timedate
 ##### return values
 
 see get_all_alerts()
+
+***
 
 #### get_alert(s) -> ssiasa(ssssbb)
 
