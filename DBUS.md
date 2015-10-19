@@ -1,6 +1,7 @@
-
 # DBUS API
 
+# org.fedoraproject.Setroubleshootd
+#
 ## /org/fedoraproject/Setroubleshootd
 
 ### org.fedoraproject.SetroubleshootdIface
@@ -10,10 +11,25 @@
 Return array of *local_id*'s, *summary*'s, and *report_count*'s of all current alerts in a
 setroubleshoot database
 
-* `local_id(s)`: an alert id in a setroubleshoot database
-* `summary(s)`: a brief description of an alert. E.g. `"SELinux is preventing /usr/bin/bash from
+##### return values
+
+* array of
+ * `local_id(s)`: an alert id in a setroubleshoot database
+ * `summary(s)`: a brief description of an alert. E.g. `"SELinux is preventing /usr/bin/bash from
   ioctl access on the unix_stream_socket unix_stream_socket."`
-* `report_count(i)`: count of reports of this alert
+ * `report_count(i)`: count of reports of this alert
+
+#### get_all_alerts_since(s) → a(ssi)
+
+Return array of alerts as in get_all_alerts() but only since *since* timedate
+
+##### arguments
+
+* `since(s)`: timedate since alerts should be returned
+
+##### return values
+
+see get_all_alerts()
 
 #### get_alert(s) -> ssiasa(ssssbb)
 
@@ -31,7 +47,7 @@ Return an alert with summary, audit events, fix suggestions
 * `report_count(i)`: count of reports of this alert
 * `audit_event(as)`: an array of audit events (AVC, SYSCALL) connected to the alert
 * `plugin_analysis(a(ssssbb)`: an array of plugin analysis structure
- * `if_text(s)`: 
+ * `if_text(s)`:
  * `then_text(s)`
  * `do_text(s)`
  * `analysis_id(s)`: plugin id. It can be used in `org.fedoraproject.SetroubleshootFixit.run_fix()`
